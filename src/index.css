@@ -584,72 +584,326 @@ a{
 }
 
 /* hero end */
+/* ========================
+   Floating Contact Dock
+======================== */
+
+.floating-contact-dock {
+    position: fixed;
+    right: 20px;
+    bottom: 25px;
+    z-index: 1030;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    animation: contactDockEntry 0.7s ease both;
+}
 
 
 /* ========================
-   Fixed Social Icons
+   Common Contact Button
 ======================== */
 
-.fixed-social {
-  position: fixed;
-  top: 70%;
-  right: 0;
-  transform: translateY(-50%);
-  z-index: 1030;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
-  padding: 25px 18px;
-  border-radius: 8px 0 0 8px;
+.floating-contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 145px;
+    min-height: 48px;
+    padding: 5px 12px 5px 5px;
+
+    background: var(--white-color);
+    color: var(--primary-color);
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+
+    font-family: var(--body-font);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+
+    cursor: pointer;
+    box-shadow: 0 4px 18px rgba(5, 36, 64, 0.12);
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease,
+                border-color 0.3s ease;
 }
 
-/* Top and Bottom Lines */
+.floating-contact-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 
-.fixed-social::before,
-.fixed-social::after {
-  content: "";
-  width: 1px;
-  height: 70px;
-  background: var(--gold-color);
-  margin: 5px 0;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+
+    color: #ffffff;
+    font-size: 17px;
 }
 
-/* Social Icons */
-
-.fixed-social a {
-  font-size: 19px;
-  color: var(--accent-dark-color);
-  text-decoration: none;
-  transition: all 0.3s ease;
+.floating-contact-text {
+    white-space: nowrap;
 }
 
-.fixed-social a:hover {
-  color: var(--gold-dark-color);
-  transform: scale(1.2);
+.floating-contact-btn:hover {
+    color: var(--primary-color);
+    border-color: var(--gold-color);
+    transform: translateX(-5px);
+    box-shadow: 0 6px 20px rgba(5, 36, 64, 0.18);
 }
 
 
-/* Mobile Responsive */
+/* ========================
+   WhatsApp Button
+======================== */
+
+.whatsapp-btn .floating-contact-icon {
+    background: #128C7E;
+    font-size: 23px;
+}
+
+.whatsapp-btn .floating-contact-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: whatsappRing 2.8s ease-out infinite;
+}
+
+@keyframes whatsappRing {
+
+    0% {
+        box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45);
+    }
+
+    75%, 100% {
+        box-shadow: 0 0 0 9px rgba(37, 211, 102, 0);
+    }
+}
+
+
+/* ========================
+   Call Button
+======================== */
+
+.call-btn .floating-contact-icon {
+    background: var(--accent-dark-color);
+}
+
+.call-btn .floating-contact-icon i {
+    animation: phoneRing 5s ease-in-out infinite;
+}
+
+@keyframes phoneRing {
+
+    0%, 80%, 100% {
+        transform: rotate(0);
+    }
+
+    84% {
+        transform: rotate(-12deg);
+    }
+
+    88% {
+        transform: rotate(12deg);
+    }
+
+    92% {
+        transform: rotate(-8deg);
+    }
+
+    96% {
+        transform: rotate(8deg);
+    }
+}
+
+
+/* ========================
+   Social Media Toggle
+======================== */
+
+.floating-social-wrapper {
+    position: relative;
+}
+
+.social-toggle .floating-contact-icon {
+    background: var(--primary-color);
+}
+
+
+/* ========================
+   Expandable Social Panel
+======================== */
+
+.floating-social-panel {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 12px);
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+
+    background: var(--white-color);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+
+    box-shadow: 0 6px 25px rgba(5, 36, 64, 0.15);
+    animation: socialPanelOpen 0.3s ease both;
+}
+
+.floating-brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    color: #ffffff !important;
+    font-size: 16px;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.floating-brand-icon:hover {
+    transform: translateY(-3px);
+}
+
+
+/* Original Brand Colours */
+
+.floating-brand-icon.facebook {
+    background: #1877F2;
+}
+
+.floating-brand-icon.instagram {
+    background: linear-gradient(
+        45deg,
+        #FCAF45,
+        #E1306C,
+        #833AB4
+    );
+}
+
+.floating-brand-icon.linkedin {
+    background: #0A66C2;
+}
+
+.floating-brand-icon.youtube {
+    background: #FF0000;
+}
+
+
+/* ========================
+   Entrance Animations
+======================== */
+
+@keyframes contactDockEntry {
+
+    from {
+        opacity: 0;
+        transform: translateX(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes socialPanelOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* Keyboard Focus */
+
+.floating-contact-btn:focus-visible,
+.floating-brand-icon:focus-visible {
+    outline: 2px solid var(--gold-dark-color);
+    outline-offset: 3px;
+}
+
+
+/* ========================
+   Mobile Responsive
+======================== */
 
 @media (max-width: 767px) {
 
-  .fixed-social {
-    padding: 15px 10px;
-    gap: 15px;
-  }
+    .floating-contact-dock {
+        right: 12px;
+        bottom: 18px;
+        gap: 8px;
+    }
 
-  .fixed-social a {
-    font-size: 14px;
-  }
+    .floating-contact-btn {
+        width: 46px;
+        height: 46px;
+        min-height: 46px;
+        padding: 4px;
+        justify-content: center;
+    }
 
-  .fixed-social::before,
-  .fixed-social::after {
-    height: 25px;
-  }
+    .floating-contact-text {
+        display: none;
+    }
+
+    .floating-contact-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .floating-social-panel {
+        padding: 8px;
+        gap: 6px;
+    }
 }
 
-/* fixed-icon end */
+
+/* ========================
+   Reduced Motion
+======================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .floating-contact-dock,
+    .floating-social-panel,
+    .whatsapp-btn .floating-contact-icon::after,
+    .call-btn .floating-contact-icon i {
+        animation: none;
+    }
+
+    .floating-contact-btn,
+    .floating-brand-icon {
+        transition: none;
+    }
+
+    .floating-contact-btn:hover,
+    .floating-brand-icon:hover {
+        transform: none;
+    }
+}
+
 /* ========================
    Common Section Styles
 ======================== */
@@ -2272,7 +2526,7 @@ a{
     flex-shrink: 0;
     width: 155px;
     height: 85px;
-    padding: 12px;
+    /* padding: 12px; */
     background: var(--white-color);
     border-radius: 6px;
 }
@@ -2351,23 +2605,301 @@ a{
     background: var(--accent-color);
 }
 
+/* ========================
+   Footer Marquee Position
+======================== */
 
+.site-footer.has-logo-marquee {
+    position: relative;
+    margin-top: 100px;
+    padding-top: 1px;
+    background: var(--primary-color);
+}
+
+
+/* ========================
+   Folded Logo Ribbon
+======================== */
+
+.footer-logo-ribbon {
+    --ribbon-fold: 40px;
+    --ribbon-overlap: 85px;
+
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    width: calc(
+        100% - var(--ribbon-fold) - var(--ribbon-fold)
+    );
+
+    margin: calc(-1 * var(--ribbon-overlap)) auto 0;
+    padding: 40px 60px;
+
+    isolation: isolate;
+    z-index: 2;
+}
+
+
+/* Main Ribbon Background */
+
+.footer-logo-ribbon::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: var(--secondary-color);
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        95% 100%,
+        5% 100%
+    );
+
+    box-shadow: inset 0 3px 0 var(--gold-color);
+    z-index: -1;
+}
+
+
+/* Folded Ribbon Corners */
+
+.footer-logo-ribbon::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--ribbon-fold));
+    right: calc(-1 * var(--ribbon-fold));
+
+    height: var(--ribbon-overlap);
+    background: #031B30;
+
+    clip-path: polygon(
+        var(--ribbon-fold) 0,
+        calc(100% - var(--ribbon-fold)) 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: -2;
+}
+
+
+/* ========================
+   Logo Marquee
+======================== */
+
+.footer-marquee-viewport {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.footer-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: footerMarquee 35s linear infinite;
+}
+
+.footer-marquee-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 30px;
+    padding-right: 30px;
+}
+
+.footer-marquee-track.paused,
+.footer-logo-ribbon:hover .footer-marquee-track {
+    animation-play-state: paused;
+}
+
+
+/* Marquee Animation */
+
+@keyframes footerMarquee {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+
+/* ========================
+   Client Logo Cards
+======================== */
+
+.footer-client-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 155px;
+    height: 85px;
+    padding: 12px;
+
+    background: var(--white-color);
+    border-radius: 5px;
+}
+
+.footer-client-logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.footer-client-logo:hover img {
+    transform: scale(1.05);
+}
+
+
+/* ========================
+   Pause & Play Button
+======================== */
+
+.marquee-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 30px;
+    height: 30px;
+
+    background: var(--accent-dark-color);
+    color: var(--white-color);
+    border: 1px solid var(--gold-color);
+    border-radius: 4px;
+
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.marquee-control:hover {
+    background: var(--gold-color);
+    color: var(--primary-color);
+}
+
+
+/* ========================
+   Tablet Responsive
+======================== */
+
+@media (max-width: 991px) {
+
+    .footer-logo-ribbon {
+        --ribbon-fold: 25px;
+        --ribbon-overlap: 65px;
+
+        padding: 25px 30px;
+    }
+
+    .footer-client-logo {
+        width: 135px;
+        height: 75px;
+    }
+
+    .footer-marquee-group {
+        gap: 20px;
+        padding-right: 20px;
+    }
+}
+
+
+/* ========================
+   Mobile Responsive
+======================== */
+
+@media (max-width: 576px) {
+
+    .site-footer.has-logo-marquee {
+        margin-top: 60px;
+    }
+
+    .footer-logo-ribbon {
+        --ribbon-fold: 12px;
+        --ribbon-overlap: 40px;
+
+        padding: 18px 14px;
+    }
+
+    .footer-logo-ribbon::before {
+        clip-path: polygon(
+            0 0,
+            100% 0,
+            98% 100%,
+            2% 100%
+        );
+    }
+
+    .footer-client-logo {
+        width: 110px;
+        height: 65px;
+        padding: 8px;
+    }
+
+    .footer-marquee-group {
+        gap: 15px;
+        padding-right: 15px;
+    }
+
+    .marquee-control {
+        width: 25px;
+        height: 25px;
+        font-size: 10px;
+    }
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .footer-marquee-track {
+        animation: none;
+    }
+
+    .footer-marquee-viewport {
+        overflow-x: auto;
+    }
+
+    .marquee-control {
+        display: none;
+    }
+
+    .footer-client-logo img {
+        transition: none;
+    }
+
+    .footer-client-logo:hover img {
+        transform: none;
+    }
+}
 /* ========================
    Footer Brand and About
 ======================== */
 
 .footer-brand {
     display: inline-flex;
-    background: var(--white-color);
+    /* background: var(--white-color); */
     border-radius: 4px;
-    padding: 8px 12px;
+    /* padding: 8px 12px; */
     margin-bottom: 20px;
 }
 
 .footer-brand img {
     display: block;
     width: auto;
-    height: 75px;
+    height: 100px;
     object-fit: contain;
 }
 
@@ -2737,3 +3269,358 @@ a{
 } 
 
 /* manufacturing end */
+
+/* ========================
+   Certificates Section
+======================== */
+/* ========================
+   Certificates Section
+======================== */
+
+.certificates-section {
+    position: relative;
+    background: transparent;
+}
+
+.certificates-heading {
+    max-width: 750px;
+    margin: 0 auto 35px;
+}
+
+.certificates-heading .section-description {
+    margin-bottom: 0;
+}
+
+
+/* ========================
+   Certificates Grid
+======================== */
+
+.certificates-scroll {
+    overflow-x: auto;
+    padding: 5px 2px 12px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-color) transparent;
+}
+
+.certificates-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(120px, 1fr));
+    gap: 14px;
+}
+
+
+/* ========================
+   Certificate Card
+======================== */
+
+.certificate-card {
+    position: relative;
+    display: block;
+    padding: 10px;
+
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+
+    text-decoration: none;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+
+/* Animated Bottom Border */
+
+.certificate-card::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--gold-color);
+    transition: width 0.3s ease;
+}
+
+.certificate-card:hover::after {
+    width: 100%;
+}
+
+.certificate-card:hover {
+    border-color: var(--gold-color);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px var(--header-shadow-color);
+}
+
+
+/* ========================
+   Certificate Image
+======================== */
+
+.certificate-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.certificate-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.4s ease;
+}
+
+.certificate-card:hover img {
+    transform: scale(1.05);
+}
+
+
+/* ========================
+   Preview Icon
+======================== */
+
+.certificate-view-icon {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    background: var(--primary-color);
+    color: var(--white-color);
+    font-size: 11px;
+    border-radius: 3px;
+
+    opacity: 0;
+    transform: translateY(5px);
+    transition: var(--transition);
+}
+
+.certificate-card:hover .certificate-view-icon,
+.certificate-card:focus-visible .certificate-view-icon {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.certificate-card:focus-visible {
+    outline: 2px solid var(--accent-dark-color);
+    outline-offset: 2px;
+}
+
+
+/* ========================
+   Responsive Design
+======================== */
+
+@media (max-width: 991px) {
+
+    .certificates-heading {
+        margin-bottom: 25px;
+    }
+
+    .certificates-grid {
+        gap: 12px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .certificates-grid {
+        grid-template-columns: repeat(7, 120px);
+        gap: 10px;
+    }
+
+    .certificate-card {
+        padding: 7px;
+    }
+
+    .certificate-view-icon {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .certificate-card,
+    .certificate-card::after,
+    .certificate-image img,
+    .certificate-view-icon {
+        transition: none;
+    }
+
+    .certificate-card:hover,
+    .certificate-card:hover img {
+        transform: none;
+    }
+}
+/* certificate end */
+
+
+/* ==========================================
+   DURGA ENTERPRISES - FAQ SECTION
+========================================== */
+
+.durga-faq-section {
+  background: #ffffff;
+}
+
+/* FAQ Intro */
+.durga-faq-intro {
+  color: #646464;
+  font-size: 15px;
+  line-height: 1.8;
+  max-width: 440px;
+}
+
+/* Accordion */
+.durga-faq-accordion {
+  border: 1px solid #e7e7e7;
+}
+
+/* Accordion Item */
+.durga-faq-accordion .accordion-item {
+  border: none;
+  border-bottom: 1px solid #e7e7e7;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.durga-faq-accordion .accordion-item:last-child {
+  border-bottom: none;
+}
+
+/* Accordion Button */
+.durga-faq-accordion .accordion-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 18px 15px 58px;
+
+  min-height: 62px;
+  background: #ffffff;
+  color: #202020;
+
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transition: all 0.3s ease;
+}
+
+/* Remove Default Bootstrap Arrow */
+.durga-faq-accordion .accordion-button::after {
+  display: none;
+}
+
+/* Plus/Minus Icon */
+.durga-faq-accordion .accordion-button::before {
+  content: "+";
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #eeeeee;
+  color: #202020;
+
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  transition: all 0.3s ease;
+}
+
+/* Active Accordion */
+.durga-faq-accordion .accordion-button:not(.collapsed) {
+  background: #ffffff;
+  color: #202020;
+  box-shadow: none;
+}
+
+/* Active Icon */
+.durga-faq-accordion .accordion-button:not(.collapsed)::before {
+  content: "+";
+  background: var(--color-primary, #c00000);
+  color: #ffffff;
+}
+
+/* Button Focus */
+.durga-faq-accordion .accordion-button:focus {
+  box-shadow: none;
+  border-color: transparent;
+}
+
+.durga-faq-accordion .accordion-button:focus-visible {
+  outline: 2px solid var(--color-primary, #c00000);
+  outline-offset: -2px;
+}
+
+/* FAQ Answer */
+.durga-faq-accordion .accordion-body {
+  padding: 0 25px 25px 58px;
+  color: #555555;
+  background: #ffffff;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+/* Hover Effect */
+.durga-faq-accordion .accordion-button.collapsed:hover {
+  color: var(--color-primary, #c00000);
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 991.98px) {
+  .durga-faq-intro {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .durga-faq-accordion .accordion-button {
+    font-size: 14px;
+    padding: 14px 12px 14px 53px;
+    min-height: 60px;
+  }
+
+  .durga-faq-accordion .accordion-button::before {
+    width: 30px;
+    height: 30px;
+    font-size: 22px;
+  }
+
+  .durga-faq-accordion .accordion-body {
+    padding: 0 18px 20px 53px;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+/* ==========================================
+   FAQ SECTION END
+========================================== */

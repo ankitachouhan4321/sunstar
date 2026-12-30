@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import FixedSocial from './FixedSocial';
+import FixedSocial from './FloatingSocial';
 
 const Footer = ({
   logos = [],
@@ -10,28 +10,10 @@ const Footer = ({
   socialLinks = [],
 }) => {
 
-  const clientLogos = [
-    {
-      src: "/img/about2.jpg",
-      alt: "Client name 1",
-    },
-    {
-      src: "/img/clients/client-2.webp",
-      alt: "Client name 2",
-    },
-    {
-      src: "/img/clients/client-3.webp",
-      alt: "Client name 3",
-    },
-    {
-      src: "/img/clients/client-4.webp",
-      alt: "Client name 4",
-    },
-    {
-      src: "/img/clients/client-5.webp",
-      alt: "Client name 5",
-    },
-  ];
+  const clientLogos = Array.from({ length: 14 }, (_, index) => ({
+    src: `/img/cer/${index + 1}.png`,
+    alt: `Sun Star client ${index + 1}`,
+  }));
 
   const [paused, setPaused] = useState(false);
 
@@ -90,10 +72,12 @@ const Footer = ({
 
   /* Repeat logos for seamless scrolling */
 
-  const marqueeLogos = logos.length
+  const displayLogos = logos.length > 0 ? logos : clientLogos;
+
+  const marqueeLogos = displayLogos.length
     ? Array.from(
-      { length: Math.ceil(10 / logos.length) },
-      () => logos
+      { length: Math.ceil(10 / displayLogos.length) },
+      () => displayLogos
     ).flat()
     : [];
 
@@ -102,10 +86,11 @@ const Footer = ({
     <>
 
       <FixedSocial/>
-    <footer
-      className={`site-footer ${logos.length ? "has-logo-marquee" : ""
-        }`}
-    >
+
+      <footer
+        className={`site-footer ${displayLogos.length > 0 ? "has-logo-marquee" : ""
+          }`}
+      >
 
       <div className="container">
 
@@ -113,75 +98,80 @@ const Footer = ({
                     Client Logo Marquee
                 ======================== */}
 
-        {logos.length > 0 && (
+          {/* ========================
+    Client Logo Marquee
+======================== */}
 
-          <div className="footer-logo-ribbon">
+          {displayLogos.length > 0 && (
 
-            <div className="footer-marquee-viewport">
+            <div className="footer-logo-ribbon">
 
-              <div
-                className={`footer-marquee-track ${paused ? "paused" : ""
-                  }`}
-              >
+              <div className="footer-marquee-viewport">
 
-                {[0, 1].map((group) => (
+                <div
+                  className={`footer-marquee-track ${paused ? "paused" : ""
+                    }`}
+                >
 
-                  <div
-                    className="footer-marquee-group"
-                    key={group}
-                    aria-hidden={group === 1}
-                  >
+                  {[0, 1].map((group) => (
 
-                    {marqueeLogos.map((logo, index) => (
+                    <div
+                      className="footer-marquee-group"
+                      key={group}
+                      aria-hidden={group === 1}
+                    >
 
-                      <div
-                        className="footer-client-logo"
-                        key={index}
-                      >
+                      {marqueeLogos.map((logo, index) => (
 
-                        <img
-                          src={logo.src}
-                          alt={
-                            group === 0 &&
-                              index < logos.length
-                              ? logo.alt
-                              : ""
-                          }
-                        />
+                        <div
+                          className="footer-client-logo"
+                          key={index}
+                        >
 
-                      </div>
+                          <img
+                            src={logo.src}
+                            alt={
+                              group === 0 &&
+                                index < displayLogos.length
+                                ? logo.alt
+                                : ""
+                            }
+                            loading="lazy"
+                          />
 
-                    ))}
+                        </div>
 
-                  </div>
+                      ))}
 
-                ))}
+                    </div>
+
+                  ))}
+
+                </div>
 
               </div>
 
+              {/* Pause & Play Button */}
+
+              <button
+                type="button"
+                className="marquee-control"
+                onClick={() => setPaused((prev) => !prev)}
+                aria-label={
+                  paused
+                    ? "Play logo marquee"
+                    : "Pause logo marquee"
+                }
+              >
+                <i
+                  className={`fa-solid ${paused ? "fa-play" : "fa-pause"
+                    }`}
+                ></i>
+              </button>
+
             </div>
 
-            {/* Marquee Pause Button */}
-
-            <button
-              type="button"
-              className="marquee-control"
-              onClick={() => setPaused(!paused)}
-              aria-label={
-                paused
-                  ? "Play logo marquee"
-                  : "Pause logo marquee"
-              }
-            >
-              <i
-                className={`fa-solid ${paused ? "fa-play" : "fa-pause"
-                  }`}
-              ></i>
-            </button>
-
-          </div>
-
-        )}
+          )}
 
         {/* ========================
                     Main Footer
