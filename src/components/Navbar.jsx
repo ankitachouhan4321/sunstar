@@ -17,16 +17,16 @@ const Navbar = () => {
 
                         <div className="top-header-right">
 
-                            <a href="tel:+918045478886">
+                            <a href="tel:+919599625784">
                                 <i className="fa-solid fa-phone"></i>
-                                +91 80454 78886
+                                +91 95996 25784
                             </a>
 
                             <span className="header-divider"></span>
 
-                            <a href="mailto:abc@gmail.com">
+                            <a href="mailto:sunstar9599@gmail.com">
                                 <i className="fa-solid fa-envelope"></i>
-                                abc@gmail.com
+                                sunstar9599@gmail.com
                             </a>
 
                            
@@ -38,10 +38,10 @@ const Navbar = () => {
 
             {/* Main Navbar */}
             <nav className="navbar navbar-expand-lg main-navbar">
-                <div className="container">
+                <div className="container-lg">
 
-                    <Link to="/" className="navbar-brand">
-                        <img src="/img/logo.webp" alt="Sun Star Products" />
+                    <Link to="/" className="navbar-brand col-lg-2 col-md-3 col-sm-3 col-4">
+                        <img src="/img/logo.png" alt="Sun Star Products" className="img-fluid w-100" />
                     </Link>
 
                     <button

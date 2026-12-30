@@ -4,8 +4,8 @@ import FixedSocial from './FixedSocial';
 
 const Footer = ({
   logos = [],
-  phone = "+91 80454 78886",
-  email = "abc@gmail.com",
+  phone = "+91 95996 25784",
+  email = "sunstar9599@gmail.com",
   address = "Plot No. 114, Pocket 1, I-Block, Sector 5, Bawana DSIDC, Delhi – 110039, India.",
   socialLinks = [],
 }) => {
@@ -204,7 +204,7 @@ const Footer = ({
                 className="footer-brand"
               >
                 <img
-                  src="/img/logo.webp"
+                  src="/img/logo.png"
                   alt="Sun Star Products"
                 />
               </Link>

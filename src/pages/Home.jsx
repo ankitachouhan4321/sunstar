@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from "react";
-import Carousel from "bootstrap/js/dist/carousel"; 
-import {Link} from 'react-router-dom';
+import Carousel from "bootstrap/js/dist/carousel";
+import { Link } from 'react-router-dom';
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay, Pagination, EffectFade } from "swiper/modules";
@@ -21,64 +21,64 @@ const products = [
     {
         id: 2,
         name: "Air Separator",
-        image: "/img/cat-2.jpg",
+        image: "/img/cat-2.png",
         link: "/",
     },
     {
         id: 3,
         name: "Y Strainer",
-        image: "/img/cat-3.jpg",
+        image: "/img/cat-3.png",
         link: "/",
     },
     {
         id: 4,
         name: "Pot Strainer",
-        image: "/img/cat-4.jpg",
+        image: "/img/cat-4.png",
         link: "/",
     },
     {
         id: 3,
         name: "Air Receiver Tank",
-        image: "/img/cat-5.jpg",
+        image: "/img/cat-5.png",
         link: "/",
     },
     {
         id: 4,
         name: "Duplex Strainer",
-        image: "/img/cat-6.jpg",
+        image: "/img/cat-6.png",
         link: "/",
     },
     {
         id: 3,
         name: "Diffuser Valve",
-        image: "/img/cat-7.jpg",
+        image: "/img/cat-7.png",
         link: "/",
     },
     {
         id: 4,
         name: "Puddle Flanges",
-        image: "/img/cat-8.jpg",
+        image: "/img/cat-8.png",
         link: "/",
     },
     {
         id: 3,
         name: " Filter Elements",
-        image: "/img/cat-9.jpg",
+        image: "/img/cat-9.png",
         link: "/",
     },
     {
         id: 4,
         name: "Vessel Tank",
-        image: "/img/cat-10.jpg",
+        image: "/img/cat-10.png",
         link: "/",
     },
     {
         id: 3,
         name: "Expansion Tank",
-        image: "/img/cat-11.jpg",
+        image: "/img/cat-11.png",
         link: "/",
     },
-   
+
 ];
 
 const industries = [
@@ -152,49 +152,62 @@ const industries = [
 const featuredProducts = [
     {
         id: 1,
-        name: "Reflective Safety Jackets",
-        image: "/img/prod.jpg",
-        slug: "reflective-safety-jackets",
-        description: "High-visibility reflective safety jackets for construction, road work, and industrial workplace safety.",
+        name: "Buffer Tanks",
+        image: "/img/prod/1.png",
+        slug: "buffer-tanks",
+        description:
+            "Designed to store thermal energy, maintain stable water temperatures and improve the efficiency of heating and cooling systems.",
     },
     {
         id: 2,
-        name: "Barricade Cone",
-        image: "/img/prod.jpg",
-        slug: "barricade-cone",
+        name: "Microbubble Air & Dirt Separator",
+        image: "/img/prod/2.png",
+        slug: "microbubble-air-and-dirt-separator",
         description:
-            "Traffic barricade cone for marking construction sites, road work zones, restricted areas and temporary safety boundaries.",
+            "Designed to remove microbubbles and dirt particles from circulating water, improving system efficiency and equipment reliability.",
     },
     {
         id: 3,
-        name: "Caution Warning Tape",
-        image: "/img/prod.jpg",
-        slug: "caution-warning-tape",
-        description: "Red and white caution tape with English and Hindi warning text for marking restricted and hazardous areas.",
+        name: "Hot Water Generators",
+        image: "/img/prod/3.png",
+        slug: "hot-water-generators",
+        description:
+            "Engineered to provide a reliable hot water supply for industrial, commercial and central heating applications.",
     },
     {
         id: 4,
-        name: "Full Body Protective Safety Gear",
-        image: "/img/prod.jpg",
-        slug: "full-body-protective-safety-gear",
-        description: "Black body protection set with chest, shoulder, arm, thigh, and leg guards for impact protection.",
+        name: "Sun Star Range of Strainers",
+        image: "/img/prod/4.png",
+        slug: "sun-star-range-of-strainers",
+        description:
+            "Industrial strainers designed to remove unwanted particles and debris from pipelines, protecting equipment and ensuring efficient fluid flow.",
     },
     {
         id: 5,
-        name: "Black Industrial Safety Glasses",
-        image: "/img/prod.jpg",
-        slug: "black-industrial-safety-glasses",
-        description: "Black protective eyewear with dark lenses for suitable industrial and workplace applications.",
+        name: "Automatic Back Wash Strainers",
+        image: "/img/prod/5.png",
+        slug: "automatic-back-wash-strainers",
+        description:
+            "Automatic filtration solutions designed to remove accumulated impurities through a backwashing process, reducing manual cleaning requirements.",
     },
     {
         id: 6,
-        name: "Fall Arrester FF-800",
-        image: "/img/prod.jpg",
-        slug: "fall-arrester-ff-800",
-        description: "Industrial rope grab fall arrester with metal locking mechanism for compatible fall protection systems.",
+        name: "Suction Guide",
+        image: "/img/prod/6.png",
+        slug: "suction-guide",
+        description:
+            "Designed to remove dirt and debris, protect pumps and support reliable operation in HVAC and firefighting systems.",
     }
 ];
 
+const manufacturingHighlights = [
+    "Four Well-Equipped Manufacturing Workshops",
+    "Advanced Machinery and Toolroom Facilities",
+    "Strict Raw Material Inspection",
+    "Experienced Engineers and Skilled Technicians",
+    "Customized Industrial Manufacturing Solutions",
+    "Quality-Focused Manufacturing Processes",
+];
 
 const Home = () => {
 
@@ -203,8 +216,13 @@ const Home = () => {
 
     const banners = [
         "/img/banner.png",
-        "/img/banner.png",
-        "/img/banner.png",
+        "/img/banner2.png",
+        "/img/banner3.png",
+    ];
+    const banners2 = [
+        "/img/bannershort.png",
+        "/img/banner2short.png",
+        "/img/banner3short.png",
     ];
 
     useEffect(() => {
@@ -225,147 +243,404 @@ const Home = () => {
             carousel.dispose();
         };
     }, []);
-  return (
-    <>
-      {/* hero-banner start */}
+    return (
+        <>
+            {/* hero-banner start */}
 
-          <section className="home-banner">
-              <div
-                  id="homeBannerCarousel"
-                  ref={carouselRef}
-                  className="carousel slide carousel-fade"
-                  aria-label="Sun Star banner slideshow"
-              >
-                  {/* Banner Indicators */}
-                  <div className="carousel-indicators banner-indicators">
-                      {banners.map((banner, index) => (
-                          <button
-                              key={banner}
-                              type="button"
-                              data-bs-target="#homeBannerCarousel"
-                              data-bs-slide-to={index}
-                              className={index === 0 ? "active" : ""}
-                              aria-current={index === 0 ? "true" : undefined}
-                              aria-label={`Slide ${index + 1}`}
-                          />
-                      ))}
-                  </div>
+            <section className="home-banner home1" id="home">
+                <div
+                    id="homeBannerCarousel"
+                    ref={carouselRef}
+                    className="carousel slide carousel-fade"
+                    aria-label="Sun Star banner slideshow"
+                >
+                    {/* Banner Indicators */}
+                    <div className="carousel-indicators banner-indicators">
+                        {banners.map((banner, index) => (
+                            <button
+                                key={banner}
+                                type="button"
+                                data-bs-target="#homeBannerCarousel"
+                                data-bs-slide-to={index}
+                                className={index === 0 ? "active" : ""}
+                                aria-current={index === 0 ? "true" : undefined}
+                                aria-label={`Slide ${index + 1}`}
+                            />
+                        ))}
+                    </div>
 
-                  {/* Banner Images */}
-                  <div className="carousel-inner">
-                      {banners.map((banner, index) => (
-                          <div
-                              key={banner}
-                              className={`carousel-item ${index === 0 ? "active" : ""
-                                  }`}
-                          >
-                              <img
-                                  src={banner}
-                                  className="d-block w-100 banner-image"
-                                  alt={`Sun Star Banner ${index + 1}`}
-                                  width="1920"
-                                  height="800"
-                              />
-                          </div>
-                      ))}
-                  </div>
-              </div>
-          </section>
+                    {/* Banner Images */}
+                    <div className="carousel-inner">
+                        {banners.map((banner, index) => (
+                            <div
+                                key={banner}
+                                className={`carousel-item ${index === 0 ? "active" : ""
+                                    }`}
+                            >
+                                <img
+                                    src={banner}
+                                    className="d-block w-100 banner-image"
+                                    alt={`Sun Star Banner ${index + 1}`}
+                                    width="1920"
+                                    height="800"
+                                />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
-          {/* hero-banner end */}
+            <section className="home-banner home2" id="home">
+                <div
+                    id="homeBannerCarousel2"
+                    ref={carouselRef}
+                    className="carousel slide carousel-fade"
+                    aria-label="Sun Star banner slideshow"
+                >
+                    {/* Banner Indicators */}
+                    <div className="carousel-indicators banner-indicators">
+                        {banners.map((banner, index) => (
+                            <button
+                                key={banner}
+                                type="button"
+                                data-bs-target="#homeBannerCarousel2"
+                                data-bs-slide-to={index}
+                                className={index === 0 ? "active" : ""}
+                                aria-current={index === 0 ? "true" : undefined}
+                                aria-label={`Slide ${index + 1}`}
+                            />
+                        ))}
+                    </div>
 
-          <AboutSection />
+                    {/* Banner Images */}
+                    <div className="carousel-inner">
+                        {banners2.map((banner, index) => (
+                            <div
+                                key={banner}
+                                className={`carousel-item ${index === 0 ? "active" : ""
+                                    }`}
+                            >
+                                <img
+                                    src={banner}
+                                    className="d-block w-100 banner-image"
+                                    alt={`Sun Star Banner ${index + 1}`}
+                                    width="1920"
+                                    height="800"
+                                />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
-          {/* manufacturer start */}
-          <section className="manufacture-section section-padding">
+            {/* hero-banner end */}
 
-              <div className="container-fluid">
+            <AboutSection />
 
-                  {/* Common Section Heading */}
+            {/* manufacturer start */}
+            <section className="manufacture-section section-padding">
 
-                  <div className="manufacture-heading text-center">
+                <div className="container-lg">
 
-                      <h2 className="section-title">
-                          What We Manufacture
-                      </h2>
+                    {/* Common Section Heading */}
 
-                      <p className="section-description">
-                          Explore our range of industrial filtration and piping products,
-                          manufactured with precision engineering, superior quality
-                          materials and advanced technology to deliver reliable
-                          performance and long-lasting durability.
-                      </p>
+                    <div className="manufacture-heading text-center">
 
-                  </div>
+                        <h2 className="section-title">
+                            What We Manufacture
+                        </h2>
 
-                  {/* Product Cards */}
+                        <p className="section-description">
+                            Explore our range of industrial filtration and piping products,
+                            manufactured with precision engineering, superior quality
+                            materials and advanced technology to deliver reliable
+                            performance and long-lasting durability.
+                        </p>
 
-                  <div className="row g-4 justify-content-center">
+                    </div>
 
-                      {products.map((product) => (
+                    {/* Product Cards */}
 
-                          <div
-                              className="col-12 col-sm-6 col-lg-2"
-                              key={product.id}
-                          >
+                    <div className="row g-4 justify-content-center">
 
-                              <Link
-                                  to={product.link}
-                                  className="manufacture-card"
-                              >
+                        {products.map((product) => (
 
-                                  {/* Product Image */}
+                            <div
+                                className="col-6 col-sm-4 col-md-3 col-lg-2"
+                                key={product.id}
+                            >
 
-                                  <div className="manufacture-image">
+                                <Link
+                                    to={product.link}
+                                    className="manufacture-card"
+                                >
 
-                                      <img
-                                          src={product.image}
-                                          alt={product.name}
-                                          loading="lazy"
-                                      />
+                                    {/* Product Image */}
 
-                                  </div>
+                                    <div className="manufacture-image">
 
-                                  {/* Product Name */}
+                                        <img
+                                            src={product.image}
+                                            alt={product.name}
+                                            loading="lazy"
+                                        />
 
-                                  <div className="manufacture-card-content">
+                                    </div>
 
-                                      <h3>{product.name}</h3>
+                                    {/* Product Name */}
 
-                                      <span className="manufacture-arrow">
+                                    <div className="manufacture-card-content">
+
+                                        <h3>{product.name}</h3>
+
+                                        {/* <span className="manufacture-arrow">
                                           <i className="fa-solid fa-arrow-right"></i>
-                                      </span>
+                                      </span> */}
 
-                                  </div>
+                                    </div>
 
-                              </Link>
+                                </Link>
 
-                          </div>
+                            </div>
 
-                      ))}
+                        ))}
 
-                  </div>
+                    </div>
 
-              </div>
+                </div>
 
-          </section>
+            </section>
 
-          {/* manufacturer end */}
+            {/* manufacturer end */}
 
-          {/* industries start */}
-          <section className="industries-section section-padding">
-              <svg
-                  width="0"
-                  height="0"
-                  className="industry-clip-defs"
-                  aria-hidden="true"
-              >
-                  <defs>
-                      <clipPath
-                          id="industryCurve"
-                          clipPathUnits="objectBoundingBox"
-                      >
-                          <path d="
+            {/* manufacturing-sec start */}
+            <section
+                className="our-manufacturing-section section-padding"
+                aria-labelledby="manufacturing-title"
+            >
+                <div className="container">
+
+                    <div className="section-subtitle">
+                        Our Manufacturing
+                    </div>
+
+                    <h2
+                        className="section-title"
+                        id="manufacturing-title"
+                    >
+                        Precision Engineering for Reliable Industrial Performance
+                    </h2>
+
+                    <div className="our-manufacturing-content">
+
+                        <p className="section-description">
+                            Since 2011, Sun Star Products has been manufacturing
+                            reliable industrial filtration, piping, air-conditioning
+                            and refrigeration solutions. Our four well-equipped
+                            workshops feature advanced machinery and toolroom
+                            facilities to meet diverse industrial requirements.
+                        </p>
+
+                        <p className="section-description">
+                            Supported by experienced engineers and skilled technicians,
+                            we focus on precision manufacturing, strict quality control
+                            and product durability to deliver dependable industrial
+                            solutions to customers across India and international markets.
+                        </p>
+
+                        <ul className="manufacturing-highlights">
+                            {manufacturingHighlights.map((item) => (
+                                <li key={item}>
+                                    {item}
+                                </li>
+                            ))}
+                        </ul>
+
+                    </div>
+
+                </div>
+            </section>
+            {/* manufacturing end */}
+
+
+            {/* ================= product-sec start ================= */}
+            <section className="home-products-section py-5" id="product-sec">
+
+                <div className="container">
+
+                    {/* Section Heading */}
+                    <div className="row align-items-end g-3 mb-4">
+
+                        <div className="col-lg-8">
+                            <div className="section-heading mb-0">
+
+                                <span className="section-subtitle">
+                                    Our Product Range
+                                </span>
+
+                                <h2 className="section-title">
+                                    Explore Our Industrial Solutions
+                                </h2>
+
+                            </div>
+
+                            <p className="home-products-intro mt-3 mb-0">
+                                Discover our range of precision-engineered strainers,
+                                separators, buffer tanks, hot water generators and
+                                industrial filtration solutions designed for reliable
+                                performance, operational efficiency and long-term durability.
+                            </p>
+                        </div>
+
+                        {/* Slider Navigation */}
+                        <div className="col-lg-4">
+                            <div className="d-flex gap-2 justify-content-lg-end">
+
+                                <button
+                                    type="button"
+                                    className="home-products-prev"
+                                    aria-label="Previous products"
+                                >
+                                    <i className="fa-solid fa-arrow-left"></i>
+                                </button>
+
+                                <button
+                                    type="button"
+                                    className="home-products-next"
+                                    aria-label="Next products"
+                                >
+                                    <i className="fa-solid fa-arrow-right"></i>
+                                </button>
+
+                            </div>
+                        </div>
+
+                    </div>
+
+                    {/* Products Slider */}
+                    <Swiper
+                        modules={[Navigation, Pagination, Autoplay]}
+                        spaceBetween={24}
+                        slidesPerView={1}
+                        speed={700}
+                        grabCursor={true}
+                        autoplay={{
+                            delay: 3500,
+                            disableOnInteraction: false,
+                            pauseOnMouseEnter: true,
+                        }}
+                        navigation={{
+                            prevEl: ".home-products-prev",
+                            nextEl: ".home-products-next",
+                        }}
+                        pagination={{
+                            clickable: true,
+                            el: ".home-products-pagination",
+                        }}
+                        breakpoints={{
+                            576: {
+                                slidesPerView: 2,
+                                spaceBetween: 16,
+                            },
+                            992: {
+                                slidesPerView: 3,
+                                spaceBetween: 20,
+                            },
+                            1200: {
+                                slidesPerView: 4,
+                                spaceBetween: 24,
+                            },
+                        }}
+                        className="home-products-slider"
+                    >
+
+                        {featuredProducts.map((product) => (
+                            <SwiperSlide key={product.id}>
+
+                                <article className="home-product-card h-100">
+
+                                    {/* Product Image */}
+                                    <div className="home-product-image">
+
+                                        <Link to={`/products/${product.slug}`}>
+                                            <img
+                                                src={product.image}
+                                                alt={product.name}
+                                                loading="lazy"
+                                            />
+                                        </Link>
+
+                                    </div>
+
+                                    {/* Product Information */}
+                                    <div className="home-product-content">
+
+                                        <span className="home-product-category">
+                                            {product.category}
+                                        </span>
+
+                                        <h3 className="home-product-name">
+                                            <Link to={`/products/${product.slug}`}>
+                                                {product.name}
+                                            </Link>
+                                        </h3>
+
+                                        <p className="home-product-description">
+                                            {product.description}
+                                        </p>
+
+                                        {/* Card Buttons */}
+                                        <div className="home-product-actions">
+
+                                            <a
+                                                href={`https://wa.me/919599625784?text=${encodeURIComponent(
+                                                    `Hello Sun Star Products,
+
+I would like to enquire about ${product.name}.
+Please share the product details and pricing.`
+                                                )}`}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="common-btn common-btn-filled"
+                                                title={`Enquire Now - ${product.name}`}
+                                            >
+                                                <i className="fa-brands fa-whatsapp"></i>
+                                                Enquire Now
+                                            </a>
+                                        </div>
+
+                                    </div>
+
+                                </article>
+
+                            </SwiperSlide>
+                        ))}
+
+                    </Swiper>
+
+
+
+
+                </div>
+
+            </section>
+            {/* product-sec end */}
+
+
+            {/* industries start */}
+            <section className="industries-section section-padding">
+                <svg
+                    width="0"
+                    height="0"
+                    className="industry-clip-defs"
+                    aria-hidden="true"
+                >
+                    <defs>
+                        <clipPath
+                            id="industryCurve"
+                            clipPathUnits="objectBoundingBox"
+                        >
+                            <path d="
                 M 0,0
                 H 0.65
                 L 0.95,0.40
@@ -374,228 +649,79 @@ const Home = () => {
                 H 0
                 Z
             " />
-                      </clipPath>
-                  </defs>
-              </svg>
+                        </clipPath>
+                    </defs>
+                </svg>
 
-              <div className="container">
+                <div className="container">
 
-                  {/* Common Section Heading */}
+                    {/* Common Section Heading */}
 
-                  <div className="industries-heading text-center">
+                    <div className="industries-heading text-center">
 
-                      <span className="section-subtitle">
-                          Our Industrial Expertise
-                      </span>
+                        <span className="section-subtitle">
+                            Our Industrial Expertise
+                        </span>
 
-                      <h2 className="section-title">
-                          Industries We Serve
-                      </h2>
+                        <h2 className="section-title">
+                            Industries We Serve
+                        </h2>
 
-                      <p className="section-description">
-                          We cater to a diverse range of industries with reliable
-                          filtration and piping solutions designed to meet demanding
-                          industrial applications, enhance operational efficiency
-                          and ensure consistent performance.
-                      </p>
+                        <p className="section-description">
+                            We cater to a diverse range of industries with reliable
+                            filtration and piping solutions designed to meet demanding
+                            industrial applications, enhance operational efficiency
+                            and ensure consistent performance.
+                        </p>
 
-                  </div>
+                    </div>
 
-                  {/* Industries Cards */}
+                    {/* Industries Cards */}
 
-                  <div className="row g-3 g-lg-4">
+                    <div className="row g-3 g-lg-4">
 
-                      {industries.map((industry, index) => (
+                        {industries.map((industry, index) => (
 
-                          <div
-                              className="col-12 col-sm-6 col-lg-4 col-xl-3"
-                              key={index}
-                          >
+                            <div
+                                className="col-12 col-sm-6 col-lg-4 col-xl-3"
+                                key={index}
+                            >
 
-                              <div className="industry-card">
+                                <div className="industry-card">
 
-                                  <div className="industry-image">
+                                    <div className="industry-image">
 
-                                      <img
-                                          src={industry.image}
-                                          alt=""
-                                          loading="lazy"
-                                      />
+                                        <img
+                                            src={industry.image}
+                                            alt=""
+                                            loading="lazy"
+                                        />
 
-                                  </div>
+                                    </div>
 
-                                  <div className="industry-content">
+                                    <div className="industry-content">
 
-                                      <h3>{industry.name}</h3>
+                                        <h3>{industry.name}</h3>
 
-                                  </div>
+                                    </div>
 
-                              </div>
+                                </div>
 
-                          </div>
+                            </div>
 
-                      ))}
+                        ))}
 
-                  </div>
+                    </div>
 
-              </div>
+                </div>
 
-          </section>
-          {/* industries end */}
+            </section>
+            {/* industries end */}
 
-          {/* ================= product-sec start ================= */}
-          <section className="home-products-section py-5" id="product-sec">
+            <CounterSection />
 
-              <div className="container">
-
-                  {/* Section Heading */}
-                  <div className="row align-items-end g-3 mb-4">
-
-                      <div className="col-lg-8">
-                          <div className="section-heading mb-0">
-                              <span className="section-subtitle">
-                                  Our Product Collection
-                              </span>
-
-                              <h2 className="section-title">
-                                  Explore Our Featured Products
-                              </h2>
-                          </div>
-
-                          <p className="home-products-intro mt-3 mb-0">
-                              Discover welding equipment, accessories and industrial
-                              safety products for workshops, fabrication units
-                              and various industrial applications.
-                          </p>
-                      </div>
-
-                      {/* Slider Navigation */}
-                      <div className="col-lg-4">
-                          <div className="d-flex gap-2 justify-content-lg-end">
-
-                              <button
-                                  type="button"
-                                  className="home-products-prev"
-                                  aria-label="Previous products"
-                              >
-                                  <i className="fa-solid fa-arrow-left"></i>
-                              </button>
-
-                              <button
-                                  type="button"
-                                  className="home-products-next"
-                                  aria-label="Next products"
-                              >
-                                  <i className="fa-solid fa-arrow-right"></i>
-                              </button>
-
-                          </div>
-                      </div>
-
-                  </div>
-
-                  {/* Products Slider */}
-                  <Swiper
-                      modules={[Navigation, Pagination, Autoplay]}
-                      spaceBetween={24}
-                      slidesPerView={1}
-                      speed={700}
-                      grabCursor={true}
-                      autoplay={{
-                          delay: 3500,
-                          disableOnInteraction: false,
-                          pauseOnMouseEnter: true,
-                      }}
-                      navigation={{
-                          prevEl: ".home-products-prev",
-                          nextEl: ".home-products-next",
-                      }}
-                      pagination={{
-                          clickable: true,
-                          el: ".home-products-pagination",
-                      }}
-                      breakpoints={{
-                          576: {
-                              slidesPerView: 2,
-                              spaceBetween: 16,
-                          },
-                          992: {
-                              slidesPerView: 3,
-                              spaceBetween: 20,
-                          },
-                          1200: {
-                              slidesPerView: 4,
-                              spaceBetween: 24,
-                          },
-                      }}
-                      className="home-products-slider"
-                  >
-
-                      {featuredProducts.map((product) => (
-                          <SwiperSlide key={product.id}>
-
-                              <article className="home-product-card h-100">
-
-                                  {/* Product Image */}
-                                  <div className="home-product-image">
-
-                                      <Link to={`/products/${product.slug}`}>
-                                          <img
-                                              src={product.image}
-                                              alt={product.name}
-                                              loading="lazy"
-                                          />
-                                      </Link>
-
-                                  </div>
-
-                                  {/* Product Information */}
-                                  <div className="home-product-content">
-
-                                      <span className="home-product-category">
-                                          {product.category}
-                                      </span>
-
-                                      <h3 className="home-product-name">
-                                          <Link to={`/products/${product.slug}`}>
-                                              {product.name}
-                                          </Link>
-                                      </h3>
-
-                                      <p className="home-product-description">
-                                          {product.description}
-                                      </p>
-
-                                      {/* Card Buttons */}
-                                      <div className="home-product-actions">
-
-                                          <Link to="/contact" className="common-btn common-btn-filled">
-                                              Get a Quote
-                                          </Link>
-
-                                      </div>
-
-                                  </div>
-
-                              </article>
-
-                          </SwiperSlide>
-                      ))}
-
-                  </Swiper>
-
-
-                 
-
-              </div>
-
-          </section>
-          {/* product-sec end */}
-
-          <CounterSection/>
-
-    </>
-  )
+        </>
+    )
 }
 
 export default Home
