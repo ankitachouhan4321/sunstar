@@ -52,22 +52,22 @@ const Footer = ({
       name: "Diffuser Valve",
       link: "/",
     },
-    {
-      name: "Puddle Flanges",
-      link: "/",
-    },
-    {
-      name: "Filter Elements",
-      link: "/",
-    },
-    {
-      name: "Vessel Tank",
-      link: "/",
-    },
-    {
-      name: "Expansion Tank",
-      link: "/",
-    },
+    // {
+    //   name: "Puddle Flanges",
+    //   link: "/",
+    // },
+    // {
+    //   name: "Filter Elements",
+    //   link: "/",
+    // },
+    // {
+    //   name: "Vessel Tank",
+    //   link: "/",
+    // },
+    // {
+    //   name: "Expansion Tank",
+    //   link: "/",
+    // },
   ];
 
   /* Repeat logos for seamless scrolling */

@@ -78,9 +78,7 @@ const FloatingSocial = () => {
                         Follow Us
                     </span>
                 </button>
-
             </div>
-
 
             {/* WhatsApp Button */}
 

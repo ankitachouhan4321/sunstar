@@ -254,6 +254,10 @@ const Home = () => {
 
             <section className="home-banner home1" id="home">
                 <div
+                    data-aos="fade-in"
+                    data-aos-duration="1200"
+                    data-aos-once="true"
+                    
                     id="homeBannerCarousel"
                     ref={carouselRef}
                     className="carousel slide carousel-fade"
@@ -295,7 +299,13 @@ const Home = () => {
                 </div>
             </section>
 
-            <section className="home-banner home2" id="home">
+            <section
+                className="home-banner home2"
+                id="home"
+                data-aos="fade-in"
+                data-aos-duration="1200"
+                data-aos-once="true"
+            >
                 <div
                     id="homeBannerCarousel2"
                     ref={carouselRef}
@@ -303,8 +313,13 @@ const Home = () => {
                     aria-label="Sun Star banner slideshow"
                 >
                     {/* Banner Indicators */}
-                    <div className="carousel-indicators banner-indicators">
-                        {banners.map((banner, index) => (
+                    <div
+                        className="carousel-indicators banner-indicators"
+                        data-aos="fade-up"
+                        data-aos-delay="400"
+                        data-aos-duration="1000"
+                    >
+                        {banners2.map((banner, index) => (
                             <button
                                 key={banner}
                                 type="button"

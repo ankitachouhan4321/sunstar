@@ -45,7 +45,7 @@ const AboutSection = ({ phone = "", videoSrc = "" }) => {
 
                                 {/* Main Image */}
 
-                                <div className="about-main-image">
+                                <div className="about-main-image" data-aos="zoom-in">
                                     <img
                                         src="/img/about.png"
                                         alt="Industrial manufacturing professional"
@@ -69,7 +69,7 @@ const AboutSection = ({ phone = "", videoSrc = "" }) => {
 
                                 {/* Small Overlapping Image */}
 
-                                <div className="about-small-image">
+                                <div className="about-small-image" data-aos="zoom-in">
 
                                     <img
                                         src="/img/about2.png"
@@ -101,15 +101,15 @@ const AboutSection = ({ phone = "", videoSrc = "" }) => {
 
                             <div className="about-content">
 
-                                <span className="section-subtitle">
+                                <span className="section-subtitle" data-aos="fade-left">
                                     About Sun Star 
                                 </span>
 
-                                <h2 className="section-title">
+                                <h2 className="section-title" data-aos="fade-left">
                                     Engineering Reliable Industrial Solutions Since 2011
                                 </h2>
 
-                                <p className="section-description">
+                                <p className="section-description" data-aos="fade-left">
                                     Established in 2011 and based in Delhi, India, Sun Star is a
                                     leading manufacturer, supplier and trader specializing in
                                     industrial filtration and piping solutions. Our extensive
@@ -118,7 +118,7 @@ const AboutSection = ({ phone = "", videoSrc = "" }) => {
                                     Strainer and much more.
                                 </p>
 
-                                <p className="section-description">
+                                <p className="section-description" data-aos="fade-left">
                                     Committed to quality and innovation, we deliver durable and
                                     reliable industrial products through advanced manufacturing
                                     and strict quality controls. We prioritize customer satisfaction
@@ -128,7 +128,7 @@ const AboutSection = ({ phone = "", videoSrc = "" }) => {
 
                                 {/* Button and Contact */}
 
-                                <div className="about-actions">
+                                <div className="about-actions" data-aos="fade-up">
 
                                     <Link
                                         to="/about"
@@ -177,6 +177,7 @@ const AboutSection = ({ phone = "", videoSrc = "" }) => {
                     tabIndex="-1"
                     aria-labelledby="aboutVideoTitle"
                     aria-hidden="true"
+                    data-aos=""
                 >
                     <div className="modal-dialog modal-lg modal-dialog-centered">
                         <div className="modal-content">
