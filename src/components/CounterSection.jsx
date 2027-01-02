@@ -167,13 +167,14 @@ const CounterSection = ({ customersServed = null }) => {
                     </span>
 
                     <div
+                        data-aos="zoom-in"
                         className="main-counter"
                         aria-hidden="true"
                     >
                         {hasCustomerCount
                             ? animatedNumber(customersServed)
                                 .toLocaleString("en-IN") + "+"
-                            : animatedNumber(foundingYear, 1990)}
+                            : animatedNumber(foundingYear, 2011)}
                     </div>
 
                     <span className="visually-hidden">
@@ -245,7 +246,7 @@ const CounterSection = ({ customersServed = null }) => {
                     {features.map((feature, index) => (
 
                         <div
-                            className="col-6 col-md-4 col-xl-2"
+                            className="col-6 col-md-4 col-xl-2" data-aos="fade-up"
                             key={index}
                         >
 

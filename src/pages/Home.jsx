@@ -257,7 +257,7 @@ const Home = () => {
                     data-aos="fade-in"
                     data-aos-duration="1200"
                     data-aos-once="true"
-                    
+
                     id="homeBannerCarousel"
                     ref={carouselRef}
                     className="carousel slide carousel-fade"
@@ -375,34 +375,55 @@ const Home = () => {
                     {/* Certificates Grid */}
 
                     <div className="certificates-scroll">
-                        <div className="certificates-grid">
 
-                            {certificates.map((certificate) => (
-                                <a
-                                    key={certificate.id}
-                                    href={certificate.image}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="certificate-card"
-                                    aria-label={`View certificate ${certificate.id}`}
-                                >
-                                    <div className="certificate-image">
+                        {[
+                            certificates.slice(0, Math.ceil(certificates.length / 2)),
+                            certificates.slice(Math.ceil(certificates.length / 2))
+                        ].map((row, rowIndex) => (
 
-                                        <img
-                                            src={certificate.image}
-                                            alt={`Sun Star certificate ${certificate.id}`}
-                                            loading="lazy"
-                                        />
+                            <div
+                                className={`certificates-grid ${rowIndex === 1 ? "certificates-reverse" : ""
+                                    }`}
+                                key={rowIndex}
+                            >
 
-                                        <span className="certificate-view-icon">
-                                            <i className="fa-solid fa-expand"></i>
-                                        </span>
+                                {row.map((certificate, index) => (
 
-                                    </div>
-                                </a>
-                            ))}
+                                    <a
+                                        key={certificate.id}
+                                        href={certificate.image}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="certificate-card"
+                                        aria-label={`View certificate ${certificate.id}`}
+                                        style={{ "--logo-index": index }}
+                                    >
 
-                        </div>
+                                        <div className="certificate-image">
+
+                                            <img
+                                                src={certificate.image}
+                                                alt={`Sun Star certificate ${certificate.id}`}
+                                                loading="lazy"
+                                            />
+
+                                            <span
+                                                className="certificate-view-icon"
+                                                aria-hidden="true"
+                                            >
+                                                <i className="fa-solid fa-expand"></i>
+                                            </span>
+
+                                        </div>
+
+                                    </a>
+
+                                ))}
+
+                            </div>
+
+                        ))}
+
                     </div>
 
                 </div>
@@ -410,7 +431,7 @@ const Home = () => {
 
             {/* manufacturer start */}
             <section className="manufacture-section section-padding">
-
+                <div class="mid-img"> </div>
                 <div className="container-lg">
 
                     {/* Common Section Heading */}
@@ -437,7 +458,7 @@ const Home = () => {
                         {products.map((product) => (
 
                             <div
-                                className="col-6 col-sm-4 col-md-3 col-lg-2"
+                                className="col-6 col-sm-4 col-md-3 col-lg-2" data-aos="fade-up"
                                 key={product.id}
                             >
 
@@ -484,67 +505,17 @@ const Home = () => {
 
             {/* manufacturer end */}
 
-            {/* manufacturing-sec start */}
-            <section
-                className="our-manufacturing-section section-padding"
-                aria-labelledby="manufacturing-title"
-            >
-                <div className="container">
 
-                    <div className="section-subtitle">
-                        Our Manufacturing
-                    </div>
 
-                    <h2
-                        className="section-title"
-                        id="manufacturing-title"
-                    >
-                        Precision Engineering for Reliable Industrial Performance
-                    </h2>
-
-                    <div className="our-manufacturing-content">
-
-                        <p className="section-description">
-                            Since 2011, Sun Star Products has been manufacturing
-                            reliable industrial filtration, piping, air-conditioning
-                            and refrigeration solutions. Our four well-equipped
-                            workshops feature advanced machinery and toolroom
-                            facilities to meet diverse industrial requirements.
-                        </p>
-
-                        <p className="section-description">
-                            Supported by experienced engineers and skilled technicians,
-                            we focus on precision manufacturing, strict quality control
-                            and product durability to deliver dependable industrial
-                            solutions to customers across India and international markets.
-                        </p>
-
-                        <ul className="manufacturing-highlights">
-                            {manufacturingHighlights.map((item) => (
-                                <li key={item}>
-                                    {item}
-                                </li>
-                            ))}
-                        </ul>
-
-                    </div>
-
-                </div>
-            </section>
-            {/* manufacturing end */}
 
 
             {/* ================= product-sec start ================= */}
             <section className="home-products-section py-5" id="product-sec">
-
                 <div className="container">
-
                     {/* Section Heading */}
                     <div className="row align-items-end g-3 mb-4">
-
                         <div className="col-lg-8">
                             <div className="section-heading mb-0">
-
                                 <span className="section-subtitle">
                                     Our Product Range
                                 </span>
@@ -552,7 +523,6 @@ const Home = () => {
                                 <h2 className="section-title">
                                     Explore Our Industrial Solutions
                                 </h2>
-
                             </div>
 
                             <p className="home-products-intro mt-3 mb-0">
@@ -754,7 +724,7 @@ Please share the product details and pricing.`
                         {industries.map((industry, index) => (
 
                             <div
-                                className="col-12 col-sm-6 col-lg-4 col-xl-3"
+                                className="col-12 col-sm-6 col-lg-4 col-xl-3" data-aos="fade-up"
                                 key={index}
                             >
 
@@ -793,226 +763,227 @@ Please share the product details and pricing.`
 
             {/* ================= FAQ SECTION START ================= */}
 
-<section className="durga-faq-section py-5">
-    <div className="container py-lg-4">
+            <section className="durga-faq-section py-5">
+                <div className="container py-lg-4">
 
-        <div className="row align-items-start g-5">
+                    <div className="row align-items-start g-5">
 
-            {/* Left Heading */}
+                        {/* Left Heading */}
 
-            <div className="col-lg-5">
-                <div className="section-heading">
+                        <div className="col-lg-5">
+                            <div className="section-heading">
 
-                    <span className="section-subtitle">
-                        Frequently Asked Questions
-                    </span>
+                                <span className="section-subtitle" data-aos="fade-right" >
+                                    Frequently Asked Questions
+                                </span>
 
-                    <h2 className="section-title">
-                        Have Questions About Our Industrial Solutions?
-                    </h2>
+                                <h2 className="section-title" data-aos="fade-right">
+                                    Have Questions About Our Industrial Solutions?
+                                </h2>
+
+                            </div>
+
+                            <p className="durga-faq-intro" data-aos="fade-up">
+                                Find answers to common questions about our industrial
+                                filtration products, manufacturing capabilities,
+                                customized solutions and product enquiries.
+                            </p>
+
+                            <a data-aos="fade-up"
+                                href="/"
+                                className="common-btn common-btn-filled mt-3">
+                                Contact Us
+                                <i className="fa-solid fa-arrow-right"></i>
+                            </a>
+
+                        </div>
+
+
+                        {/* Right FAQ Accordion */}
+
+                        <div className="col-lg-7" data-aos="fade-left">
+
+                            <div
+                                className="accordion durga-faq-accordion"
+                                id="durgaFaqAccordion"
+                            >
+
+                                {/* FAQ 1 */}
+
+                                <div className="accordion-item">
+                                    <h3 className="accordion-header">
+                                        <button
+                                            className="accordion-button"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#durgaFaqOne"
+                                            aria-expanded="true"
+                                            aria-controls="durgaFaqOne"
+                                        >
+                                            What products does Sun Star Products manufacture?
+                                        </button>
+                                    </h3>
+
+                                    <div
+                                        id="durgaFaqOne"
+                                        className="accordion-collapse collapse show"
+                                        data-bs-parent="#durgaFaqAccordion"
+                                    >
+                                        <div className="accordion-body">
+                                            Sun Star Products manufactures a range of
+                                            industrial filtration and piping solutions,
+                                            including buffer tanks, microbubble air and
+                                            dirt separators, hot water generators, industrial
+                                            strainers, automatic backwash strainers,
+                                            suction guides and expansion tanks.
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                {/* FAQ 2 */}
+
+                                <div className="accordion-item">
+                                    <h3 className="accordion-header">
+                                        <button
+                                            className="accordion-button collapsed"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#durgaFaqTwo"
+                                            aria-expanded="false"
+                                            aria-controls="durgaFaqTwo"
+                                        >
+                                            Do you offer customized manufacturing solutions?
+                                        </button>
+                                    </h3>
+
+                                    <div
+                                        id="durgaFaqTwo"
+                                        className="accordion-collapse collapse"
+                                        data-bs-parent="#durgaFaqAccordion"
+                                    >
+                                        <div className="accordion-body">
+                                            Yes, Sun Star Products offers customized
+                                            manufacturing solutions based on specific
+                                            industrial requirements. Our experienced
+                                            engineers and well-equipped manufacturing
+                                            workshops help address different product sizes,
+                                            technical specifications and application needs.
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                {/* FAQ 3 */}
+
+                                <div className="accordion-item">
+                                    <h3 className="accordion-header">
+                                        <button
+                                            className="accordion-button collapsed"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#durgaFaqThree"
+                                            aria-expanded="false"
+                                            aria-controls="durgaFaqThree"
+                                        >
+                                            Which industries do Sun Star products serve?
+                                        </button>
+                                    </h3>
+
+                                    <div
+                                        id="durgaFaqThree"
+                                        className="accordion-collapse collapse"
+                                        data-bs-parent="#durgaFaqAccordion"
+                                    >
+                                        <div className="accordion-body">
+                                            Our products serve a wide range of industries,
+                                            including HVAC, air-conditioning and
+                                            refrigeration, oil and gas, water treatment,
+                                            power generation, petrochemicals, manufacturing
+                                            and firefighting systems. Product suitability
+                                            depends on the specific application and
+                                            operating requirements.
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                {/* FAQ 4 */}
+
+                                <div className="accordion-item">
+                                    <h3 className="accordion-header">
+                                        <button
+                                            className="accordion-button collapsed"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#durgaFaqFour"
+                                            aria-expanded="false"
+                                            aria-controls="durgaFaqFour"
+                                        >
+                                            How can I get a quotation for your products?
+                                        </button>
+                                    </h3>
+
+                                    <div
+                                        id="durgaFaqFour"
+                                        className="accordion-collapse collapse"
+                                        data-bs-parent="#durgaFaqAccordion"
+                                    >
+                                        <div className="accordion-body">
+                                            You can request a quotation through our website
+                                            enquiry form or contact our team directly.
+                                            Share your product requirements, technical
+                                            specifications, required quantity and delivery
+                                            location so we can assist you with suitable
+                                            product options and pricing.
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                {/* FAQ 5 */}
+
+                                <div className="accordion-item">
+                                    <h3 className="accordion-header">
+                                        <button
+                                            className="accordion-button collapsed"
+                                            type="button"
+                                            data-bs-toggle="collapse"
+                                            data-bs-target="#durgaFaqFive"
+                                            aria-expanded="false"
+                                            aria-controls="durgaFaqFive"
+                                        >
+                                            Where is Sun Star Products located?
+                                        </button>
+                                    </h3>
+
+                                    <div
+                                        id="durgaFaqFive"
+                                        className="accordion-collapse collapse"
+                                        data-bs-parent="#durgaFaqAccordion"
+                                    >
+                                        <div className="accordion-body">
+                                            Established in 2011, Sun Star Products is
+                                            located at Plot No. 114, Pocket 1, I Block,
+                                            Sector 5, Bawana DSIDC, Delhi – 110039, India.
+                                            We serve industrial customers across India
+                                            and international markets.
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
 
                 </div>
+            </section>
 
-                <p className="durga-faq-intro">
-                    Find answers to common questions about our industrial
-                    filtration products, manufacturing capabilities,
-                    customized solutions and product enquiries.
-                </p>
-
-                <a
-                    href="/"
-                    className="common-btn common-btn-filled mt-3"
-                >
-                    Contact Us
-                    <i className="fa-solid fa-arrow-right"></i>
-                </a>
-
-            </div>
+            {/* ================= FAQ SECTION END ================= */}
 
 
-            {/* Right FAQ Accordion */}
-
-            <div className="col-lg-7">
-
-                <div
-                    className="accordion durga-faq-accordion"
-                    id="durgaFaqAccordion"
-                >
-
-                    {/* FAQ 1 */}
-
-                    <div className="accordion-item">
-                        <h3 className="accordion-header">
-                            <button
-                                className="accordion-button"
-                                type="button"
-                                data-bs-toggle="collapse"
-                                data-bs-target="#durgaFaqOne"
-                                aria-expanded="true"
-                                aria-controls="durgaFaqOne"
-                            >
-                                What products does Sun Star Products manufacture?
-                            </button>
-                        </h3>
-
-                        <div
-                            id="durgaFaqOne"
-                            className="accordion-collapse collapse show"
-                            data-bs-parent="#durgaFaqAccordion"
-                        >
-                            <div className="accordion-body">
-                                Sun Star Products manufactures a range of
-                                industrial filtration and piping solutions,
-                                including buffer tanks, microbubble air and
-                                dirt separators, hot water generators, industrial
-                                strainers, automatic backwash strainers,
-                                suction guides and expansion tanks.
-                            </div>
-                        </div>
-                    </div>
-
-
-                    {/* FAQ 2 */}
-
-                    <div className="accordion-item">
-                        <h3 className="accordion-header">
-                            <button
-                                className="accordion-button collapsed"
-                                type="button"
-                                data-bs-toggle="collapse"
-                                data-bs-target="#durgaFaqTwo"
-                                aria-expanded="false"
-                                aria-controls="durgaFaqTwo"
-                            >
-                                Do you offer customized manufacturing solutions?
-                            </button>
-                        </h3>
-
-                        <div
-                            id="durgaFaqTwo"
-                            className="accordion-collapse collapse"
-                            data-bs-parent="#durgaFaqAccordion"
-                        >
-                            <div className="accordion-body">
-                                Yes, Sun Star Products offers customized
-                                manufacturing solutions based on specific
-                                industrial requirements. Our experienced
-                                engineers and well-equipped manufacturing
-                                workshops help address different product sizes,
-                                technical specifications and application needs.
-                            </div>
-                        </div>
-                    </div>
-
-
-                    {/* FAQ 3 */}
-
-                    <div className="accordion-item">
-                        <h3 className="accordion-header">
-                            <button
-                                className="accordion-button collapsed"
-                                type="button"
-                                data-bs-toggle="collapse"
-                                data-bs-target="#durgaFaqThree"
-                                aria-expanded="false"
-                                aria-controls="durgaFaqThree"
-                            >
-                                Which industries do Sun Star products serve?
-                            </button>
-                        </h3>
-
-                        <div
-                            id="durgaFaqThree"
-                            className="accordion-collapse collapse"
-                            data-bs-parent="#durgaFaqAccordion"
-                        >
-                            <div className="accordion-body">
-                                Our products serve a wide range of industries,
-                                including HVAC, air-conditioning and
-                                refrigeration, oil and gas, water treatment,
-                                power generation, petrochemicals, manufacturing
-                                and firefighting systems. Product suitability
-                                depends on the specific application and
-                                operating requirements.
-                            </div>
-                        </div>
-                    </div>
-
-
-                    {/* FAQ 4 */}
-
-                    <div className="accordion-item">
-                        <h3 className="accordion-header">
-                            <button
-                                className="accordion-button collapsed"
-                                type="button"
-                                data-bs-toggle="collapse"
-                                data-bs-target="#durgaFaqFour"
-                                aria-expanded="false"
-                                aria-controls="durgaFaqFour"
-                            >
-                                How can I get a quotation for your products?
-                            </button>
-                        </h3>
-
-                        <div
-                            id="durgaFaqFour"
-                            className="accordion-collapse collapse"
-                            data-bs-parent="#durgaFaqAccordion"
-                        >
-                            <div className="accordion-body">
-                                You can request a quotation through our website
-                                enquiry form or contact our team directly.
-                                Share your product requirements, technical
-                                specifications, required quantity and delivery
-                                location so we can assist you with suitable
-                                product options and pricing.
-                            </div>
-                        </div>
-                    </div>
-
-
-                    {/* FAQ 5 */}
-
-                    <div className="accordion-item">
-                        <h3 className="accordion-header">
-                            <button
-                                className="accordion-button collapsed"
-                                type="button"
-                                data-bs-toggle="collapse"
-                                data-bs-target="#durgaFaqFive"
-                                aria-expanded="false"
-                                aria-controls="durgaFaqFive"
-                            >
-                                Where is Sun Star Products located?
-                            </button>
-                        </h3>
-
-                        <div
-                            id="durgaFaqFive"
-                            className="accordion-collapse collapse"
-                            data-bs-parent="#durgaFaqAccordion"
-                        >
-                            <div className="accordion-body">
-                                Established in 2011, Sun Star Products is
-                                located at Plot No. 114, Pocket 1, I Block,
-                                Sector 5, Bawana DSIDC, Delhi – 110039, India.
-                                We serve industrial customers across India
-                                and international markets.
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-</section>
-
-{/* ================= FAQ SECTION END ================= */}
 
         </>
     )

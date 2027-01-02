@@ -1,5 +1,5 @@
 :root {
-    --primary-color: #211B19;
+    --primary-color: black;
     --secondary-color: #85151E;
     --accent-color: #C91D2B;
     --white-color: #FFFFFF;
@@ -1416,60 +1416,142 @@ a{
 }
 
 /* about-sec end */
-/* ========================
+/* ==================================
    Manufacture Section
-======================== */
+================================== */
 
 .manufacture-section {
-    background: var(--light-bg);
     position: relative;
     overflow: hidden;
+    background: var(--primary-color) ;
+    border-top: 2px solid var(--gold-color);
 }
+
+
+.mid-img {
+    position: absolute;
+    inset: 0;
+    background-image: url('/img/bg.png');
+background-size: min(100%, 1752px) auto;    background-position: center bottom;
+    background-repeat: no-repeat;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+.manufacture-section.section-padding {
+    padding: 70px 0;
+}
+
+
+/* ==================================
+   Section Heading
+================================== */
 
 .manufacture-heading {
     max-width: 750px;
     margin: 0 auto 40px;
+    animation: manufactureFadeUp 0.7s ease backwards;
+}
+
+.manufacture-heading .section-title {
+    font-family: var(--heading-font);
+    color: var(--white-color);
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 15px;
+}
+
+.manufacture-heading .section-title span {
+    color: var(--gold-color);
+}
+
+.manufacture-heading .section-description {
+    color: var(--border-color);
+    font-family: var(--body-font);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
 }
 
 
-/* ========================
+/* ==================================
+   Heading Decoration
+================================== */
+
+.manufacture-heading-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.manufacture-heading-decoration span {
+    width: 45px;
+    height: 1px;
+    background: var(--gold-color);
+}
+
+.manufacture-heading-decoration i {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border: 1px solid var(--gold-light-color);
+    transform: rotate(45deg);
+}
+
+
+/* ==================================
    Product Card
-======================== */
+================================== */
 
 .manufacture-card {
     position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
-    padding: 2px;
-    background: var(--white-color);
-    border: 1px solid var(--border-color);
-    text-decoration: none;
+    min-width: 0;
+    padding: 3px;
+    background: var(--primary-color);
+    /* border: 1px solid var(--header-divider-color); */
+    border-radius: 10px;
     overflow: hidden;
-    transition: var(--transition);
+    text-decoration: none;
+
+    transition:
+        transform 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+
+    animation: manufactureFadeUp 0.7s ease backwards;
+    animation-delay: var(--card-delay, 0ms);
 }
+
+
+/* Bottom Animated Border */
 
 .manufacture-card::after {
     content: "";
     position: absolute;
     bottom: 0;
     left: 0;
-    width: 0;
+    width: 25%;
     height: 3px;
-
-    background: linear-gradient(
-        90deg,
-        var(--accent-color),
-        var(--gold-color)
-    );
-
-    transition: var(--transition);
+    background: var(--gold-color);
+    transition: width 0.4s ease;
 }
 
+
+/* Card Hover */
+
 .manufacture-card:hover {
-    border-color: var(--gold-color);
-    box-shadow: 0 8px 25px var(--header-shadow-color);
-    transform: translateY(-5px);
+    transform: translateY(-7px);
+    /* border-color: var(--gold-color); */
+    box-shadow: 0 10px 25px rgba(214, 163, 41, 0.15);
+    text-decoration: none;
 }
 
 .manufacture-card:hover::after {
@@ -1477,19 +1559,19 @@ a{
 }
 
 
-/* ========================
+/* ==================================
    Product Image
-======================== */
+================================== */
 
 .manufacture-image {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1 / 1;
     background: var(--light-bg);
+    border-radius: 6px 6px 2px 2px;
     overflow: hidden;
-    /* padding: 15px; */
-    border-radius: 4px;
 }
 
 .manufacture-image img {
@@ -1497,7 +1579,7 @@ a{
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transition: var(--transition);
+    transition: transform 0.5s ease;
 }
 
 .manufacture-card:hover .manufacture-image img {
@@ -1505,107 +1587,210 @@ a{
 }
 
 
-/* ========================
+/* ==================================
    Product Content
-======================== */
+================================== */
 
 .manufacture-card-content {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 8px;
     flex: 1;
-    padding: 12px 4px 12px;
+    min-height: 54px;
+    padding: 15px 10px;
+    background: var(--primary-color);
+
+    background: color-mix(
+        in srgb,
+        var(--white-color) 7%,
+        var(--primary-color)
+    );
+
+    transition: background-color 0.35s ease;
+        background: var(--secondary-color);
+
 }
 
 .manufacture-card-content h3 {
-    color: var(--primary-color);
+    color: var(--white-color);
     font-family: var(--heading-font);
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 600;
     line-height: 1.5;
+    overflow-wrap: anywhere;
     margin: 0;
-    transition: var(--transition);
+    transition: color 0.3s ease;
 }
 
-.manufacture-card:hover h3 {
-    color: var(--accent-dark-color);
+/* .manufacture-card:hover .manufacture-card-content {
+} */
+
+.manufacture-card:hover .manufacture-card-content h3 {
+    color: var(--white-color);
 }
 
 
-/* ========================
+/* ==================================
    Product Arrow
-======================== */
+================================== */
 
 .manufacture-arrow {
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    background: var(--gold-soft-color);
+    width: 30px;
+    height: 30px;
     border: 1px solid var(--gold-color);
-    color: var(--accent-dark-color);
-    font-size: 13px;
     border-radius: 50%;
+    color: var(--gold-light-color);
+    background: transparent;
+    font-size: 12px;
     transition: var(--transition);
 }
 
-.manufacture-card:hover .manufacture-arrow {
-    background: var(--accent-dark-color);
-    border-color: var(--accent-dark-color);
-    color: var(--gold-light-color);
+.manufacture-arrow i {
+    transform: rotate(-45deg);
+    transition: transform 0.3s ease;
 }
+
+.manufacture-card:hover .manufacture-arrow {
+    background: var(--gold-color);
+    color: var(--primary-color);
+    border-color: var(--gold-color);
+}
+
+.manufacture-card:hover .manufacture-arrow i {
+    transform: rotate(0deg);
+}
+
+
+/* Keyboard Accessibility */
 
 .manufacture-card:focus-visible {
-    outline: 2px solid var(--accent-dark-color);
-    outline-offset: 3px;
+    outline: 2px solid var(--gold-light-color);
+    outline-offset: 4px;
 }
 
 
-/* ========================
+/* ==================================
+   Entrance Animation
+================================== */
+
+@keyframes manufactureFadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ==================================
    Responsive Design
-======================== */
+================================== */
 
 @media (max-width: 1199px) {
 
-    .manufacture-card-content h3 {
-        font-size: 15px;
+    .manufacture-card-content {
+        padding: 12px 8px;
     }
 
-    .manufacture-card {
-        padding: 4px 2px;
+    .manufacture-card-content h3 {
+        font-size: 13px;
     }
+
+    .manufacture-arrow {
+        width: 26px;
+        height: 26px;
+        font-size: 11px;
+    }
+
 }
 
-@media (max-width: 991px) {
 
+@media (max-width: 991px) {
+    .manufacture-section.section-padding {
+        padding: 50px 0;
+    }
     .manufacture-heading {
         margin-bottom: 30px;
     }
-
     .manufacture-card-content h3 {
-        font-size: 16px;
+        font-size: 14px;
     }
 }
+
 
 @media (max-width: 576px) {
 
-     .manufacture-card-content h3 {
-        font-size: 14px;
+    .manufacture-section.section-padding {
+        padding: 35px 0;
     }
 
-    /* .manufacture-image {
-        padding: 15px;
-    } */
+    .manufacture-heading {
+        margin-bottom: 25px;
+    }
+
+    .manufacture-heading .section-title {
+        font-size: 28px;
+        margin-bottom: 12px;
+    }
+
+    .manufacture-heading .section-description {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .manufacture-card {
+        border-radius: 8px;
+    }
 
     .manufacture-card-content {
-        padding: 15px 3px 8px;
+        min-height: 65px;
+        padding: 12px 6px;
+        gap: 5px;
+    }
+
+    .manufacture-card-content h3 {
+        font-size: 12px;
+    }
+
+    .manufacture-arrow {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
     }
 }
 
-/* manufacture end */
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .manufacture-heading,
+    .manufacture-card,
+    .manufacture-card::after,
+    .manufacture-image img,
+    .manufacture-card-content,
+    .manufacture-arrow,
+    .manufacture-arrow i {
+        animation: none;
+        transition: none;
+    }
+
+}
+
+/* Manufacture Section End */
+
+
 /* ========================
    Industries Section
 ======================== */
@@ -2131,28 +2316,24 @@ a{
 .counter-section::before {
     content: "";
     position: absolute;
-    top: 0;
+    top: 50%;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
+
     width: 100%;
     max-width: 1200px;
-    height: 75%;
+    height: 100%;
 
-    background-image: radial-gradient(
-        var(--border-color) 1.5px,
-        transparent 1.5px
-    );
+    background-image: url('/img/map.png');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
 
-    background-size: 12px 12px;
-
-    mask-image: radial-gradient(
-        ellipse at center,
-        var(--primary-color),
-        transparent 75%
-    );
-
+    opacity: 0.20;
     pointer-events: none;
+    z-index: 0;
 }
+
 
 .counter-section .container {
     position: relative;
@@ -3291,79 +3472,83 @@ a{
     margin-bottom: 0;
 }
 
-
-/* ========================
-   Certificates Grid
-======================== */
+/* =========================
+   Certificates Scroll Area
+========================= */
 
 .certificates-scroll {
-    overflow-x: auto;
-    padding: 5px 2px 12px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--border-color) transparent;
+    --logo-shift: 22px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 15px calc(var(--logo-shift) + 8px);
+    overflow: hidden;
 }
+
+
+/* =========================
+   Certificates Moving Rows
+========================= */
 
 .certificates-grid {
-    display: grid;
-    grid-template-columns: repeat(7, minmax(120px, 1fr));
-    gap: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    justify-content: center;
+    gap: 15px;
+
+    animation: certificateMove 5s ease-in-out infinite alternate;
+}
+
+.certificates-grid.certificates-reverse {
+    animation-direction: alternate-reverse;
 }
 
 
-/* ========================
+/* =========================
    Certificate Card
-======================== */
+========================= */
 
 .certificate-card {
     position: relative;
-    display: block;
-    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-    background: transparent;
-    border: 1px solid var(--border-color);
-    border-radius: 4px;
+    flex: 0 0 calc((100% - 90px) / 7);
+    min-width: 0;
+    aspect-ratio: 4 / 3;
 
-    text-decoration: none;
+    padding: 5px;
+    background: var(--white-color);
+    border: 1px solid var(--gold-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 0 var(--secondary-color);
+
     overflow: hidden;
+    text-decoration: none;
     transition: var(--transition);
+
+    animation: certificateFloat 3.5s ease-in-out infinite;
+    animation-delay: calc(var(--logo-index, 0) * 0.18s);
 }
 
 
-/* Animated Bottom Border */
-
-.certificate-card::after {
-    content: "";
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--gold-color);
-    transition: width 0.3s ease;
-}
-
-.certificate-card:hover::after {
-    width: 100%;
-}
-
-.certificate-card:hover {
-    border-color: var(--gold-color);
-    transform: translateY(-3px);
-    box-shadow: 0 4px 15px var(--header-shadow-color);
-}
-
-
-/* ========================
+/* =========================
    Certificate Image
-======================== */
+========================= */
 
 .certificate-image {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
+
+    width: 100%;
+    height: 100%;
+    padding: 12px;
 }
 
 .certificate-image img {
@@ -3371,51 +3556,173 @@ a{
     width: 100%;
     height: 100%;
     object-fit: contain;
-    transition: transform 0.4s ease;
-}
-
-.certificate-card:hover img {
-    transform: scale(1.05);
+    transition: transform 0.35s ease;
 }
 
 
-/* ========================
-   Preview Icon
-======================== */
+/* =========================
+   Hover Effects
+========================= */
+
+.certificate-card:hover {
+    border-color: var(--accent-color);
+    box-shadow: 0 5px 20px rgba(133, 21, 30, 0.2);
+}
+
+.certificate-card:hover .certificate-image img {
+    transform: scale(1.07);
+}
+
+
+/* =========================
+   Expand Icon
+========================= */
 
 .certificate-view-icon {
     position: absolute;
-    bottom: 4px;
-    right: 4px;
+    bottom: 5px;
+    right: 5px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
 
-    background: var(--primary-color);
+    border-radius: 50%;
+    background: var(--secondary-color);
     color: var(--white-color);
-    font-size: 11px;
-    border-radius: 3px;
+    font-size: 12px;
 
     opacity: 0;
-    transform: translateY(5px);
+    transform: scale(0.7);
     transition: var(--transition);
 }
 
 .certificate-card:hover .certificate-view-icon,
 .certificate-card:focus-visible .certificate-view-icon {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1);
 }
 
-.certificate-card:focus-visible {
-    outline: 2px solid var(--accent-dark-color);
-    outline-offset: 2px;
+
+/* =========================
+   Pause Animation on Hover
+========================= */
+
+.certificates-scroll:hover .certificates-grid,
+.certificates-scroll:hover .certificate-card,
+.certificates-scroll:focus-within .certificates-grid,
+.certificates-scroll:focus-within .certificate-card {
+    animation-play-state: paused;
 }
 
+
+/* =========================
+   Horizontal Moving Animation
+========================= */
+
+@keyframes certificateMove {
+
+    from {
+        transform: translateX(calc(-1 * var(--logo-shift)));
+    }
+
+    to {
+        transform: translateX(var(--logo-shift));
+    }
+
+}
+
+
+/* =========================
+   Floating Animation
+========================= */
+
+@keyframes certificateFloat {
+
+    0%, 100% {
+        transform: translateY(3px);
+    }
+
+    50% {
+        transform: translateY(-5px);
+    }
+
+}
+
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media (max-width: 991px) {
+
+    .certificates-scroll {
+        --logo-shift: 12px;
+    }
+
+    .certificate-card {
+        flex-basis: calc((100% - 45px) / 4);
+    }
+
+    .certificate-image {
+        padding: 8px;
+    }
+
+}
+
+@media (max-width: 576px) {
+
+    .certificates-scroll {
+        --logo-shift: 5px;
+        padding: 12px;
+        gap: 18px;
+    }
+
+    .certificates-grid {
+        gap: 12px;
+        row-gap: 18px;
+    }
+
+    .certificate-card {
+        flex-basis: calc((100% - 24px) / 3);
+        border-radius: 6px;
+        padding: 3px;
+    }
+
+    .certificate-image {
+        padding: 6px;
+    }
+
+    .certificate-view-icon {
+        width: 20px;
+        height: 20px;
+        font-size: 9px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .certificate-card {
+        flex-basis: calc((100% - 12px) / 2);
+    }
+
+}
+
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .certificates-grid,
+    .certificate-card {
+        animation: none;
+    }
+
+}
 
 /* ========================
    Responsive Design

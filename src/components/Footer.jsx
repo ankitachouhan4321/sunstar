@@ -91,7 +91,16 @@ const Footer = ({
         className={`site-footer ${displayLogos.length > 0 ? "has-logo-marquee" : ""
           }`}
       >
-
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13985.76845729579!2d77.05077771464003!3d28.79589601355028!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390da9d43412ab49%3A0x88a3fe20a5862ae4!2sDSIIDC%20Industrial%20Area%2C%20Sector%201%2C%20Bawana%2C%20Delhi%2C%20110039!5e0!3m2!1sen!2sin!4v1798875169129!5m2!1sen!2sin"
+          width="100%"
+          height="450"
+          style={{ border: 0 }}
+          allowFullScreen
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+          title="Sun Star Products Location"
+        ></iframe>
       <div className="container">
 
         {/* ========================
@@ -101,6 +110,9 @@ const Footer = ({
           {/* ========================
     Client Logo Marquee
 ======================== */}
+
+
+        
 
           {displayLogos.length > 0 && (
 
@@ -380,8 +392,7 @@ const Footer = ({
             </p>
 
           </div>
-
-      </div>
+      </div>  
 
     </footer>
 
